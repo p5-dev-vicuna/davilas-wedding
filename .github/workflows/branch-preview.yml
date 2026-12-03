@@ -204,9 +204,11 @@ jobs:
           // 3. Queue a full deploy. force=true is what regenerates the
           //    container's Traefik labels after the PATCH above — a plain
           //    restart is not enough.
-          const deployed = await call(
-            `/api/v1/deploy?uuid=${encodeURIComponent(appUuid)}&force=true`,
-          );
+          const deployed = await call(`/api/v1/deploy`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ uuid: appUuid, force: true }),
+          });
           if (!deployed.ok) {
             fail(`deploy responded ${deployed.status}: ${deployed.text.slice(0, 300)}`);
           }
